@@ -110,18 +110,20 @@ try:
         elif opcion == 3:
             print("---Tabla de crédito---")
             credit = int(input("Ingrese monto del crédito:\n"))
+            while credit < 0:
+                print("Valor ingresado inválido. Recuerde que el monto debe ser mayor a 0, intentelo nuevamente.")
+                credit = int(input("Ingrese monto del crédito:\n"))
             if credit > 0:
                 print("Tabla de crédito:")
                 for x in range(0,12):
                     mult = credit * (x + 1)
                     print(f"{credit} x {x + 1} = {mult}")
-            else:
-                print("Valor de crédito inválido.")
+            
         elif opcion == 4:
             print("---Cantidad de clientes atendidos---")
             client = int(input("Ingrese la cantidad de clientes atendidos:\n"))
             while client < 1:
-                print("Valor ingresado no válido.\n Intentelo nuevamente, recuerde que el valor debe ser mayor o igual a 1.")
+                print("Valor ingresado no válido. Intentelo nuevamente, recuerde que el valor debe ser mayor o igual a 1.")
                 client = int(input("Ingrese la cantidad de clientes atendidos:\n"))
             if client >= 1:
                 for x in range(0,client):
